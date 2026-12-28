@@ -15,16 +15,26 @@
     </div>
   </div>
 
-  <header class="app-header">
-    <div class="brand">
-      <h1>हर्फ़-ए-सफ़र</h1>
+  <header class="app-header header-swap">
+    <div class="header-banner-wrap">
+      <img src="./banner-green.png" alt="Ya Hussain Banner" class="app-banner" />
+    </div>
+    <div class="brand brand-right">
+      <h1 class="brand-title">हर्फ़-ए-सफ़र</h1>
       <p class="subtitle">मेहनत ही अल्लाह के क़रीब करती है</p>
     </div>
-    <div id="progress-badge" class="progress-badge">0 / 15</div>
   </header>
 
   <main class="app-main">
     <section aria-label="15 क़दमों का रास्ता">
+      <div class="legend-progress-row">
+        <div class="path-legend">
+          <span>✓ पूरी हो चुकी</span>
+          <span>★ अभी चल रही</span>
+          <span>🔒 लॉक</span>
+        </div>
+        <div id="progress-badge" class="progress-badge">2 / 15</div>
+      </div>
       <div id="path-container" class="path-container"></div>
     </section>
 
@@ -40,5 +50,3 @@
   <script src="app.js" defer></script>
 </body>
 </html>
-
-<img src="banner-green.png" alt="Ya Hussain Banner" class="app-banner">
