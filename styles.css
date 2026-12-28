@@ -180,3 +180,85 @@ body {
   padding: 6px 12px;
   cursor: pointer;
 }
+
+/* Append: Video path table, circles, legend & active glow */
+.path-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 12px;
+}
+
+.path-container {
+  position: relative;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 16px 20px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.path-container::before {
+  content: "";
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  top: 52px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  z-index: 0;
+}
+
+.stage-card {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 84px;
+  min-height: 84px;
+  border-radius: 999px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.74rem;
+  line-height: 1.15;
+  border-bottom-width: 4px;
+}
+
+.stage-card[data-status="done"] {
+  background: radial-gradient(circle at 35% 30%, #22c55e, #15803d) !important;
+  border-color: #86efac;
+}
+
+.stage-card[data-status="active"] {
+  width: 96px;
+  min-height: 96px;
+  background: radial-gradient(circle at 35% 30%, #c084fc, #6d28d9) !important;
+  border-color: #f3e8ff;
+  box-shadow: 0 0 0 5px rgba(192, 132, 252, 0.35), 0 12px 26px rgba(109, 40, 217, 0.55);
+}
+
+.stage-card[data-status="locked"] {
+  background: rgba(30, 41, 59, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.35);
+  opacity: 0.85;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  background: rgba(0, 0, 0, 0.28);
+}
