@@ -53,3 +53,16 @@ closePanelBtn.addEventListener("click", () => {
 
 renderProgress();
 renderPath();
+(() => {
+  const renameStepLabel = (text) => text.replace(/मरहला/g, "क़दम");
+  stagesData.forEach((stage) => {
+    stage.title = renameStepLabel(stage.title);
+    stage.summary = renameStepLabel(stage.summary);
+  });
+  renderPath();
+  if (!stagePanel.hidden) {
+    panelTitle.textContent = renameStepLabel(panelTitle.textContent);
+    panelBody.textContent = renameStepLabel(panelBody.textContent);
+  }
+})();
+
