@@ -361,14 +361,70 @@ body {
   to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-/* Append: Smooth green banner with 3D drop shadow */
-.app-banner {
+/* Append: Banner left, title right, badge by legend & distinct chart backdrop */
+.app-header.header-swap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-banner-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.header-swap .app-banner {
   width: 100%;
-  max-height: 180px;
+  height: 76px;
+  max-height: 76px;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: 16px;
   display: block;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 74%, transparent 100%);
-  mask-image: radial-gradient(ellipse at center, #000 74%, transparent 100%);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+}
+
+.brand-right {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.brand-right .brand-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.brand-right .subtitle {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  max-width: 150px;
+}
+
+.legend-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.legend-progress-row .path-legend {
+  margin-bottom: 0;
+}
+
+/* गोले वाले चार्ट के पीछे का डार्क रंग बदलकर अलग उभरता हुआ वॉर्म रोज़-पीच */
+.path-container {
+  background: linear-gradient(135deg, rgba(255, 228, 236, 0.92), rgba(255, 205, 218, 0.88)) !important;
+  border: 2px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22) !important;
+}
+
+.path-container::before {
+  background: rgba(15, 23, 42, 0.18) !important;
 }
