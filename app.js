@@ -59,3 +59,25 @@ window.addEventListener("DOMContentLoaded", () => {
     splashScreen?.classList.add("is-hidden");
   }, 1100);
 });
+
+/* Append: Legend bar & circle icons (done ✓, active ★, locked 🔒) */
+(() => {
+  if (!pathContainer || typeof stagesData === "undefined") return;
+
+  const legend = document.createElement("div");
+  legend.className = "path-legend";
+  legend.innerHTML =
+    "<span>✓ पूरी हो चुकी</span><span>★ अभी चल रही</span><span>🔒 लॉक</span>";
+  pathContainer.parentElement?.insertBefore(legend, pathContainer);
+
+  const iconFor = (status) =>
+    status === "done" ? "✓" : status === "active" ? "★" : "🔒";
+
+  const cards = pathContainer.querySelectorAll(".stage-card");
+  cards.forEach((btn, idx) => {
+    const stage = stagesData[idx];
+    if (!stage) return;
+    const shortLabel = stage.title.replace(/^क़दम\s*\d+\s*·\s*/, "");
+    btn.innerHTML = `<span class="step-badge">${stage.id} ${iconFor(stage.status)}</span><span>${shortLabel}</span>`;
+  });
+})();
