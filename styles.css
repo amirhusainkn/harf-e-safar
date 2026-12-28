@@ -181,7 +181,7 @@ body {
   cursor: pointer;
 }
 
-/* Append: Video path table, circles, legend & active glow */
+/* Append: 15 unique stage colors, path table, legend & animated popup/welcome */
 .path-legend {
   display: flex;
   flex-wrap: wrap;
@@ -232,19 +232,6 @@ body {
   border-bottom-width: 4px;
 }
 
-.stage-card[data-status="done"] {
-  background: radial-gradient(circle at 35% 30%, #22c55e, #15803d) !important;
-  border-color: #86efac;
-}
-
-.stage-card[data-status="active"] {
-  width: 96px;
-  min-height: 96px;
-  background: radial-gradient(circle at 35% 30%, #c084fc, #6d28d9) !important;
-  border-color: #f3e8ff;
-  box-shadow: 0 0 0 5px rgba(192, 132, 252, 0.35), 0 12px 26px rgba(109, 40, 217, 0.55);
-}
-
 .stage-card[data-status="locked"] {
   background: rgba(30, 41, 59, 0.92) !important;
   border-color: rgba(148, 163, 184, 0.35);
@@ -261,4 +248,115 @@ body {
   margin-bottom: 4px;
   font-size: 0.78rem;
   background: rgba(0, 0, 0, 0.28);
+}
+
+.stage-card[data-stage="1"]  { --stage-color: #16a34a; }
+.stage-card[data-stage="2"]  { --stage-color: #0284c7; }
+.stage-card[data-stage="3"]  { --stage-color: #d97706; }
+.stage-card[data-stage="4"]  { --stage-color: #9333ea; }
+.stage-card[data-stage="5"]  { --stage-color: #db2777; }
+.stage-card[data-stage="6"]  { --stage-color: #0d9488; }
+.stage-card[data-stage="7"]  { --stage-color: #ea580c; }
+.stage-card[data-stage="8"]  { --stage-color: #4f46e5; }
+.stage-card[data-stage="9"]  { --stage-color: #65a30d; }
+.stage-card[data-stage="10"] { --stage-color: #0891b2; }
+.stage-card[data-stage="11"] { --stage-color: #c026d3; }
+.stage-card[data-stage="12"] { --stage-color: #e11d48; }
+.stage-card[data-stage="13"] { --stage-color: #2563eb; }
+.stage-card[data-stage="14"] { --stage-color: #ca8a04; }
+.stage-card[data-stage="15"] { --stage-color: #059669; }
+
+.stage-card.is-unlocked,
+.stage-card[data-status="done"],
+.stage-card[data-status="active"] {
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), var(--stage-color, #58cc02) 72%) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.stage-card[data-status="active"] {
+  width: 96px;
+  min-height: 96px;
+  box-shadow: 0 0 0 5px rgba(192, 132, 252, 0.35), 0 12px 26px rgba(109, 40, 217, 0.55);
+}
+
+.hs-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.68);
+  backdrop-filter: blur(6px);
+  animation: hsFadeIn 0.22s ease;
+}
+
+.hs-modal-backdrop[hidden] { display: none; }
+
+.hs-modal-card {
+  width: min(380px, 100%);
+  border-radius: 26px;
+  padding: 22px 20px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(165deg, #1e293b, #0f172a);
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+  animation: hsPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hs-modal-emoji { font-size: 2.4rem; margin-bottom: 8px; }
+.hs-modal-title { margin: 0 0 6px; font-size: 1.2rem; }
+.hs-modal-text { margin: 0 0 18px; color: #cbd5e1; font-size: 0.95rem; }
+
+.hs-modal-actions { display: flex; gap: 10px; justify-content: center; }
+
+.hs-btn-yes, .hs-btn-no {
+  border: 0;
+  border-radius: 16px;
+  padding: 11px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hs-btn-yes {
+  background: linear-gradient(180deg, #58cc02, #46a302);
+  color: #fff;
+  box-shadow: 0 4px 0 #2f7300;
+}
+
+.hs-btn-no {
+  background: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+.hs-welcome-toast {
+  position: fixed;
+  left: 50%;
+  top: 22%;
+  z-index: 100;
+  transform: translate(-50%, -50%) scale(0.9);
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #fff;
+  background: linear-gradient(90deg, #16a34a, #0284c7, #9333ea);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hs-welcome-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@keyframes hsFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hsPopIn {
+  from { opacity: 0; transform: scale(0.86) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
 }
