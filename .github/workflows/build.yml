@@ -22,11 +22,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-
       - name: Prepare web assets into www
         run: |
           mkdir -p www
-          cp index.html styles.css app.js www/
+          cp index.html styles.css app.js banner-green.png www/
 
       - name: Init Capacitor Android project
         run: |
